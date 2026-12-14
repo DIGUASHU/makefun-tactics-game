@@ -1,0 +1,72 @@
+/* The Clockwork Garden — brass, leaf-green and pond-blue on deep dusk. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: #f3ecd9;
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(1100px 600px at 20% -10%, #2e5d43 0%, transparent 60%),
+    radial-gradient(900px 700px at 110% 110%, #274b63 0%, transparent 55%),
+    linear-gradient(160deg, #14231b, #0d1a24 70%);
+}
+#app { max-width: 1320px; margin: 0 auto; padding: 14px 18px 10px; }
+#topbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.brand .gear { font-size: 40px; color: #e8b64c; display: inline-block;
+  animation: wind 14s linear infinite; text-shadow: 0 2px 10px #0008; }
+@keyframes wind { to { transform: rotate(360deg); } }
+h1 { margin: 0; font-size: 30px; letter-spacing: .5px; color: #ffe9b0;
+  text-shadow: 0 2px 0 #5a3d08, 0 4px 14px #000a; }
+.brand p { margin: 2px 0 0; font-style: italic; color: #b9d3ae; }
+.badge { padding: 7px 14px; border-radius: 999px; font-weight: bold;
+  background: linear-gradient(#ffd97a, #e8a33d); color: #4a2f05;
+  border: 1px solid #ffe9b0; box-shadow: 0 3px 10px #0007; }
+.badge.soft { background: #22392c; color: #cfe6c2; border-color: #4a7a58; }
+.badge.foe { background: linear-gradient(#e87a6a, #b03a2e); color: #fff2ec; border-color: #ffb4a2; }
+button { font: inherit; cursor: pointer; border-radius: 10px; padding: 9px 16px;
+  border: 1px solid #ffe9b0; color: #3d2703; font-weight: bold;
+  background: linear-gradient(#ffe9b0, #e8b64c); box-shadow: 0 3px 0 #8a5f14, 0 6px 14px #0007; }
+button:hover { filter: brightness(1.07); }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a5f14; }
+button.ghost { background: #22392c; color: #d9ecd0; border-color: #4a7a58;
+  box-shadow: 0 3px 0 #12241a; }
+button:disabled { opacity: .45; cursor: default; transform: none; }
+
+#stage { position: relative; display: flex; gap: 16px; margin-top: 14px; align-items: flex-start; }
+#board { width: min(1000px, calc(100vw - 360px)); height: auto; border-radius: 18px;
+  border: 3px solid #8a5f14; box-shadow: 0 18px 50px #000c, inset 0 0 0 2px #ffe9b055;
+  background: #1d3325; cursor: pointer; }
+#panel { width: 300px; display: flex; flex-direction: column; gap: 10px; }
+.card { background: linear-gradient(165deg, #243d2ecc, #16281eee);
+  border: 1px solid #4a7a58; border-radius: 14px; padding: 11px 14px;
+  box-shadow: 0 8px 22px #0008; font-size: 15px; line-height: 1.45; }
+.card h2 { margin: 0 0 4px; font-size: 19px; color: #ffe9b0; }
+.card h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: 2px;
+  text-transform: uppercase; color: #9fc48f; }
+.card .title { font-style: italic; color: #b9d3ae; margin: 0 0 6px; }
+.statrow { display: flex; gap: 12px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.statrow b { color: #ffd97a; }
+.hpbar { height: 10px; border-radius: 5px; background: #0c1710; overflow: hidden;
+  border: 1px solid #4a7a58; margin: 6px 0; }
+.hpbar i { display: block; height: 100%; background: linear-gradient(90deg, #7ed957, #c6f27a); }
+.hpbar.foe i { background: linear-gradient(90deg, #e85d3d, #ffb03a); }
+#actions button { width: 100%; margin: 4px 0; text-align: left; }
+#actions .sub { display: block; font-weight: normal; font-size: 13px; opacity: .85; }
+#turnOrder .row { display: flex; justify-content: space-between; padding: 2px 0; }
+#turnOrder .done { opacity: .45; text-decoration: line-through; }
+#turnOrder .foeName { color: #ffb4a2; }
+#log { font-size: 13.5px; color: #d9ecd0; min-height: 96px; }
+#log div:first-child { color: #ffe9b0; }
+#hintbar { margin-top: 10px; text-align: center; color: #9fc48f; font-size: 14px; }
+#hintbar b { color: #ffe9b0; }
+
+#overlay { position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; background: #0a140fcc; border-radius: 18px; z-index: 5; }
+#overlay[hidden] { display: none; }
+.sheet { max-width: 560px; text-align: center; padding: 34px 42px; border-radius: 20px;
+  background: linear-gradient(165deg, #2b4a35, #16281e); border: 2px solid #e8b64c;
+  box-shadow: 0 24px 60px #000d; }
+.sheet h2 { margin: 0 0 10px; font-size: 34px; color: #ffe9b0; }
+.sheet p { line-height: 1.6; color: #e6f0da; }
+.sheet .big { font-size: 54px; }
+.sheet button { margin: 8px 5px 0; font-size: 17px; padding: 11px 22px; }
+.legend { text-align: left; margin: 14px auto; max-width: 440px; line-height: 1.75; }

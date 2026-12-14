@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockwork Garden — a turn-based tactics game</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand"><span class="gear" aria-hidden="true">⚙</span>
+      <div><h1>The Clockwork Garden</h1><p>Wind the gardeners. Prune the rust.</p></div>
+    </div>
+    <div id="phaseBadge" class="badge">Your turn</div>
+    <div id="levelBadge" class="badge soft">Bed 1 of 3</div>
+    <button id="endTurn" type="button">End turn ⏎</button>
+    <button id="restart" type="button" class="ghost">Restart</button>
+    <button id="helpBtn" type="button" class="ghost">How to play</button>
+  </header>
+
+  <section id="stage">
+    <canvas id="board" width="1000" height="800" aria-label="Tactics board"></canvas>
+    <aside id="panel">
+      <div id="objective" class="card"></div>
+      <div id="unitCard" class="card"></div>
+      <div id="actions" class="card"></div>
+      <div id="turnOrder" class="card"></div>
+      <div id="log" class="card" aria-live="polite"></div>
+    </aside>
+    <div id="overlay" hidden></div>
+  </section>
+
+  <footer id="hintbar">
+    Click a gardener → blue tiles move, red tiles strike. &nbsp;·&nbsp;
+    <b>Tab</b> next gardener · <b>Arrows</b> cursor · <b>Enter</b> confirm ·
+    <b>1</b> ability · <b>Esc</b> cancel · <b>Space</b> end turn
+  </footer>
+</main>
+<script src="src/data.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/render.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
